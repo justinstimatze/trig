@@ -4,6 +4,12 @@
 
 (none)
 
+## [0.1.9] — 2026-12-16
+
+- A Linear query that times out, or gets a 429 or a 5xx, is retried twice, 1 to 5 s apart, so one
+  slow response no longer fails a ticket and turns a sweep red. Mutations still get one attempt,
+  since a write Linear applied before its response timed out would apply twice.
+
 ## [0.1.8] — 2026-09-30
 
 - `trig sweep --promote-dry-run`: the rollout-label pass writes as before; the Merged-ticket
